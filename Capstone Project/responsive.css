@@ -1,0 +1,663 @@
+/* ============================================================
+   InternConnect — Comprehensive Responsive Stylesheet
+   Add this as the LAST <link> on every page:
+   <link rel="stylesheet" href="responsive.css">
+   ============================================================ */
+
+/* ── Base reset helpers ── */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+/* ============================================================
+   BREAKPOINTS USED
+   xs  : < 480px   (small phones)
+   sm  : < 640px   (phones)
+   md  : < 768px   (large phones / small tablets)
+   lg  : < 900px   (tablets)
+   xl  : < 1100px  (small laptops)
+   ============================================================ */
+
+
+/* ============================================================
+   1. NAVBAR — ALL PAGES
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .navbar { padding: 0 16px; }
+
+  .nav-links,
+  .nav-auth {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    z-index: 999;
+    gap: 12px;
+  }
+
+  .nav-links.mobile-open,
+  .nav-auth.mobile-open {
+    display: flex !important;
+  }
+
+  .nav-auth.mobile-open {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+  }
+
+  .mobile-toggle { display: block; }
+
+  /* Org dashboard dropdown nav */
+  .nav-account-dropdown {
+    display: none;
+  }
+  .nav-account-dropdown.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 75px;
+    right: 0;
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    z-index: 999;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo span { font-size: 1rem; }
+  .logo img  { width: 30px; height: 30px; }
+}
+
+
+/* ============================================================
+   2. HOME PAGE (index.html)
+   ============================================================ */
+
+/* Hero */
+@media (max-width: 900px) {
+  .hero { padding: 60px 0; }
+  .hero-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 32px;
+  }
+  .hero-content h1 { font-size: 2.6rem; }
+  .hero-btns { justify-content: center; flex-wrap: wrap; }
+  .hero-image { width: 100%; max-width: 420px; margin: 0 auto; }
+  .search-bar { max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 40px 0; }
+  .hero-content h1 { font-size: 2rem; }
+  .hero-content p  { font-size: 0.95rem; }
+  .btn-primary,
+  .btn-secondary { padding: 12px 20px; font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 1.7rem; }
+  .hero-btns { gap: 10px; }
+  .btn-primary,
+  .btn-secondary { width: 100%; text-align: center; }
+}
+
+/* Stats */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-item h2 { font-size: 1.6rem; }
+}
+
+/* Featured cards */
+@media (max-width: 768px) {
+  .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+  .featured    { padding: 50px 0; }
+}
+
+/* CTA */
+@media (max-width: 640px) {
+  .cta h2   { font-size: 1.8rem; }
+  .cta p    { font-size: 1rem; }
+  .btn-white { padding: 12px 28px; font-size: 0.95rem; }
+}
+
+/* Footer */
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  footer       { padding: 40px 0; }
+}
+
+
+/* ============================================================
+   3. AUTH PAGES — SIGN IN & SIGN UP
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .auth-container {
+    margin: 32px auto;
+    padding: 0 16px;
+  }
+  .auth-header h1 { font-size: 1.6rem; }
+  .auth-card      { padding: 20px 16px; }
+  .btn-auth-submit { font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+  .auth-header h1 { font-size: 1.4rem; }
+  .type-toggle label { font-size: 0.85rem; padding: 10px 8px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select { font-size: 0.9rem; padding: 10px 12px; }
+
+  /* Remember/forgot row */
+  .remember-forgot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+}
+
+/* Sign-up: select margin fix */
+@media (max-width: 640px) {
+  .signintype { margin-bottom: 16px; }
+}
+
+
+/* ============================================================
+   4. HELP PAGE (Help.html)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .faq-section { padding: 40px 0; }
+  .faq-item    { padding: 16px; }
+  .faq-item h3 { font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+  .faq-item h3 { font-size: 0.88rem; }
+  .faq-item p  { font-size: 0.85rem; }
+}
+
+
+/* ============================================================
+   5. DASHBOARD SHARED LAYOUT (student + org)
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Stack sidebar above main */
+  .dash-wrapper {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .dash-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+  }
+
+  .dash-main { padding: 20px 16px; }
+
+  /* Stat row: 2 columns */
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+
+  /* Two-col panels → single column */
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .dash-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .dash-topbar h1 { font-size: 1.3rem; }
+
+  .btn-browse,
+  .btn-post { width: 100%; justify-content: center; }
+
+  /* Alert banner */
+  .alert-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .alert-banner .btn-complete { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 480px) {
+  /* Stat row: still 2 columns but compact */
+  .stat-row { gap: 10px; }
+  .stat-card { padding: 14px; }
+  .stat-card h3 { font-size: 1.4rem; }
+
+  .dash-profile { padding: 0 12px 16px; }
+  .dash-main    { padding: 14px 10px; }
+}
+
+
+/* ============================================================
+   6. APPLICATIONS TABLE (applications.html, student-dashboard.html)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  /* Make table scroll horizontally */
+  .applications-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .app-table          { min-width: 560px; }
+}
+
+@media (max-width: 480px) {
+  .app-table  { min-width: 480px; }
+  .app-table th,
+  .app-table td { padding: 12px 12px; font-size: 0.8rem; }
+  .app-role  { font-size: 0.82rem; }
+  .app-org   { font-size: 0.72rem; }
+  .btn-withdraw { font-size: 0.72rem; padding: 4px 10px; }
+}
+
+
+/* ============================================================
+   7. INTERNSHIPS PAGE (internships.html)
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .listing-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    top: auto;
+  }
+  .filter-inner { flex-wrap: wrap; gap: 8px; }
+  .filter-search { min-width: 100%; }
+  .filter-select { flex: 1 1 calc(33% - 8px); min-width: 100px; }
+  .btn-filter { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .page-header h1 { font-size: 1.6rem; }
+  .page-header p  { font-size: 0.9rem; }
+  .filter-select  { flex: 1 1 100%; }
+
+  .intern-card { flex-direction: column; gap: 14px; }
+  .company-logo { width: 44px; height: 44px; font-size: 1.1rem; }
+  .card-top { flex-direction: column; gap: 8px; }
+
+  .results-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-meta { gap: 10px; }
+  .card-meta span { font-size: 0.78rem; }
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-actions { width: 100%; }
+  .btn-apply,
+  .btn-save  { flex: 1; text-align: center; }
+
+  .pagination { gap: 5px; }
+  .page-btn   { width: 32px; height: 32px; font-size: 0.8rem; }
+}
+
+
+/* ============================================================
+   8. NOTIFICATIONS PAGE (notifications.html)
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .notification-item { gap: 10px; padding: 14px 14px; }
+  .notif-icon { width: 36px; height: 36px; font-size: 1rem; flex-shrink: 0; }
+  .notif-content h4 { font-size: 0.88rem; }
+  .notif-content p  { font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .notification-item { flex-wrap: wrap; }
+  .notif-time { font-size: 0.72rem; }
+}
+
+
+/* ============================================================
+   9. PROFILE PAGE (profile.html)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .profile-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .profile-section h2 { font-size: 0.95rem; }
+  .form-group label   { font-size: 0.82rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea { font-size: 0.88rem; padding: 9px 10px; }
+}
+
+
+/* ============================================================
+   10. SAVED INTERNSHIPS PAGE (saved.html)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .saved-items-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .saved-item-card { padding: 14px; }
+  .saved-item-card h3 { font-size: 0.92rem; }
+  .saved-actions { flex-direction: column; gap: 8px; }
+  .btn-view,
+  .btn-apply { width: 100%; }
+}
+
+
+/* ============================================================
+   11. SETTINGS PAGE (settings.html)
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .settings-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .settings-select { width: 100%; }
+  .btn-secondary,
+  .btn-danger { width: 100%; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .settings-section h2 { font-size: 0.95rem; }
+  .settings-info h4    { font-size: 0.88rem; }
+  .settings-info p     { font-size: 0.78rem; }
+}
+
+
+/* ============================================================
+   12. ORGANIZATION DASHBOARD (org-dashboard.html)
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Org two-col panels */
+  .two-col { grid-template-columns: 1fr; gap: 16px; }
+
+  /* Analytics stat row */
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  /* Postings / applicants table — horizontal scroll */
+  .table-card     { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table     { min-width: 580px; }
+  .data-table th,
+  .data-table td  { padding: 12px 14px; font-size: 0.82rem; }
+
+  /* Post internship modal */
+  .modal          { width: 95%; padding: 22px 16px; }
+  .modal-two-col  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .org-avatar  { width: 56px; height: 56px; font-size: 1.3rem; }
+  .dash-profile h3 { font-size: 0.95rem; }
+
+  /* Bar chart bars: smaller height cap */
+  .chart-bars  { height: 70px; }
+  .bar-label,
+  .bar-val     { font-size: 0.65rem; }
+
+  /* Account dropdown full width on mobile */
+  .dropdown-menu {
+    position: fixed;
+    top: 75px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 0 0 12px 12px;
+    min-width: unset;
+  }
+
+  /* Applicant items */
+  .applicant-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-actions { width: 100%; justify-content: flex-end; }
+  .btn-accept,
+  .btn-decline { flex: 1; text-align: center; padding: 7px 10px; }
+}
+
+@media (max-width: 480px) {
+  .stat-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 14px 12px; }
+  .stat-card h3 { font-size: 1.4rem; }
+
+  .modal-head h2 { font-size: 1rem; }
+  .btn-post-submit { font-size: 0.9rem; padding: 11px; }
+
+  /* Org profile form */
+  .table-card[style*="padding"] { padding: 14px !important; }
+}
+
+
+/* ============================================================
+   13. MINI CARD LIST (recommended / saved sidebar widgets)
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .mini-intern-item { padding: 11px 14px; gap: 10px; }
+  .mini-role        { font-size: 0.8rem; }
+  .mini-org         { font-size: 0.72rem; }
+  .mini-match       { font-size: 0.68rem; padding: 2px 6px; }
+}
+
+
+/* ============================================================
+   14. SIDEBAR NAVIGATION — COLLAPSE ON MOBILE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Show all nav items but compact them */
+  .dash-nav-item { padding: 10px 12px; font-size: 0.88rem; }
+  .nav-divider   { padding: 10px 12px 4px; font-size: 0.65rem; }
+
+  /* Horizontal scroll sidebar nav on very small screens */
+  .dash-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 12px;
+  }
+  .dash-nav .dash-nav-item {
+    flex: 0 0 auto;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+  .nav-divider { width: 100%; margin-top: 4px; }
+}
+
+@media (max-width: 480px) {
+  .dash-nav { padding: 6px 8px; }
+  .dash-nav-item { font-size: 0.78rem; padding: 7px 10px; }
+  .dash-nav-item .badge-count { font-size: 0.62rem; padding: 1px 5px; }
+  .avatar { width: 56px; height: 56px; font-size: 1.4rem; }
+}
+
+
+/* ============================================================
+   15. SECTION HEAD — view all links
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .section-head h2 { font-size: 0.95rem; }
+  .section-head a  { font-size: 0.78rem; }
+}
+
+
+/* ============================================================
+   16. GENERAL UTILITY — container padding
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 10px; }
+}
+
+
+/* ============================================================
+   17. SIGN IN PAGE — remember/forgot row
+   ============================================================ */
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 20px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.remember-forgot a {
+  color: #0056FF;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .remember-forgot { font-size: 0.78rem; }
+}
+
+
+/* ============================================================
+   18. ORGANIZATION ANALYTICS — trending grid
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .analytics-card > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+
+/* ============================================================
+   19. MODAL OVERLAY — full screen on mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .modal-overlay { align-items: flex-end; }
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px 18px 0 0;
+    max-height: 92vh;
+    padding: 24px 16px;
+  }
+}
+
+
+/* ============================================================
+   20. PAGINATION
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .pagination { padding: 20px 0 12px; gap: 4px; }
+  .page-btn   { width: 30px; height: 30px; font-size: 0.78rem; border-radius: 6px; }
+}
+
+
+/* ============================================================
+   21. STATUS BADGES — wrap gracefully
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .status-badge { font-size: 0.7rem; padding: 3px 8px; }
+  .badge        { font-size: 0.68rem; padding: 3px 8px; }
+}
+
+
+/* ============================================================
+   22. PROFILE COMPLETION BAR
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .completion-label { font-size: 0.65rem; }
+}
+
+
+/* ============================================================
+   23. INTERNSHIP FILTER BAR — sticky offset fix
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .filter-bar { top: 75px; }
+}
+
+@media (max-width: 640px) {
+  .filter-bar { position: relative; top: 0; }
+}
+
+
+/* ============================================================
+   24. CARD TAGS — skill tags wrap
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .card-tags  { gap: 5px; }
+  .skill-tag  { font-size: 0.72rem; padding: 2px 8px; }
+}
+
+
+/* ============================================================
+   25. FAQ PAGE — CTA section
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .cta h2 { font-size: 1.5rem; }
+  .cta    { padding: 50px 0; }
+}
+
+
+/* ============================================================
+   26. SECTION TITLES
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .section-title h2 { font-size: 1.5rem; }
+  .section-title p  { font-size: 0.9rem; margin-bottom: 28px; }
+  .featured         { padding: 50px 0; }
+}
